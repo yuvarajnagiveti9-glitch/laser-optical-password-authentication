@@ -200,7 +200,9 @@ laser-optical-password-authentication/
 ## Author
 
 **Nagiveti Yuvaraj**  
-Electronics and Communication Engineering  
+Electronics and Communication Engineering
+Course / Topic: Optoelectronics and Optical Communication
+Presentation date: 08 September 2026
 GitHub: [yuvarajnagiveti9-glitch](https://github.com/yuvarajnagiveti9-glitch)
 
 ---
