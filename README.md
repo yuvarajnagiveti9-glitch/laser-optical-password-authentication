@@ -146,7 +146,14 @@ laser-optical-password-authentication/
     └── wiring-and-testing.md
 ```
 
-## 11. Safety
+
+## 11. Experimental Hardware Setup
+
+The following photograph shows the actual hardware implementation of the proposed system.
+
+![Actual Project Prototype](images/prototype.jpg)
+
+## 12. Safety
 
 Use only a low-power laser module and never look into the beam or aim it at another person. Avoid reflective surfaces. Disconnect power before rewiring. Test the servo mechanism without connecting it to a real door or lock.
 
