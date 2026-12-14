@@ -152,6 +152,5 @@ Use only a low-power laser module and never look into the beam or aim it at anot
 
 ## Author
 
-Nagiveti Yuvaraj 
-Opto Elecrtronics and Optical Communication
+Nagiveti Yuvaraj,Opto Elecrtronics and Optical Communication
 Presented on 08-09-2026
