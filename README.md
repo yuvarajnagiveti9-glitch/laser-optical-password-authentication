@@ -1,163 +1,208 @@
+
 # Laser-Based Optical Password Authentication System
 
-An Arduino Uno security prototype that combines a keypad PIN with an optical laser/LDR confirmation input. A correct PIN unlocks a servo-operated latch for a short period. An incorrect PIN triggers a buzzer and red LED.
+An Arduino Uno-based security prototype that combines keypad password entry with a laser and LDR optical confirmation system. The system uses a servo motor to demonstrate door locking and unlocking based on password verification.
 
-> **Project type:** ECE / Embedded Systems  
-> **Platform:** Arduino Uno  
-> **Language:** Arduino C++  
-> **Status:** Prototype
+**Project Domain:** Electronics and Communication Engineering  
+**Controller:** Arduino Uno  
+**Programming Language:** Arduino C++  
+**Project Type:** Embedded Systems
 
-## 1. Features
+---
 
-- Four-digit PIN entry using a 4×4 matrix keypad.
-- Laser diode and LDR pair used as an optical confirmation input.
-- 16×2 I2C LCD for user prompts and status.
-- Servo motor used as a model door-lock actuator.
-- Green LED for access granted.
-- Red LED and buzzer for access denied.
-- PIN can be changed in the source code.
+## 1. Project Overview
 
-## 2. How it works
+This project demonstrates a password-based security system using an Arduino Uno, a laser module, an LDR sensor and a 4×4 matrix keypad.
 
-1. The laser is aimed at the LDR and the LCD asks for a PIN.
-2. The user enters four digits on the keypad. The LCD displays asterisks.
-3. After all four digits are entered, the user briefly blocks the laser beam.
-4. The Arduino checks the entered PIN.
-5. If the PIN is correct, the green LED turns on and the servo moves to the unlocked position for five seconds.
-6. If the PIN is incorrect, the red LED and buzzer indicate access denial.
-7. Press `*` to clear the current entry. The `#` key is also available as a manual submit option.
+The user enters a four-digit password using the keypad. After entering the password, the laser beam is interrupted to provide optical confirmation. The Arduino checks the password and controls the servo motor accordingly.
 
-The optical input is an additional physical confirmation action; it is not a replacement for the PIN.
+![Project Overview](images/project_overview.png)
 
-## 3. Components required
+---
 
-| Component | Quantity |
-|---|---:|
-| Arduino Uno | 1 |
-| 4×4 matrix keypad | 1 |
-| Low-power laser module | 1 |
-| LDR | 1 |
-| 10 kΩ resistor (for LDR voltage divider) | 1 |
-| 16×2 LCD with I2C backpack | 1 |
-| SG90 or compatible servo motor | 1 |
-| Green LED | 1 |
-| Red LED | 1 |
-| 220 Ω resistors (LEDs) | 2 |
-| Active/passive buzzer | 1 |
-| Breadboard and jumper wires | As needed |
-| Suitable regulated power supply | As needed |
+## 2. Experimental Hardware Setup
 
-## 4. Pin connections
+The following photograph shows the actual hardware setup of the project, including the Arduino Uno, LCD display, keypad, laser module, LDR sensor and other electronic components.
 
-| Module / Signal | Arduino Uno |
+![Actual Hardware Prototype](images/prototype.jpg)
+
+---
+
+## 3. Objectives
+
+- To design a password-based electronic security system.
+- To implement optical beam detection using a laser and LDR sensor.
+- To interface a 4×4 keypad with Arduino Uno.
+- To display system status using a 16×2 LCD.
+- To control a servo motor for locking and unlocking operations.
+- To provide visual and audio alerts for authentication results.
+
+---
+
+## 4. Components Required
+
+| S.No | Component | Quantity |
+|---|---|---|
+| 1 | Arduino Uno | 1 |
+| 2 | 4×4 Matrix Keypad | 1 |
+| 3 | 16×2 LCD Display | 1 |
+| 4 | Laser Diode Module | 1 |
+| 5 | LDR Sensor | 1 |
+| 6 | Servo Motor | 1 |
+| 7 | Green LED | 1 |
+| 8 | Red LED | 1 |
+| 9 | Buzzer | 1 |
+| 10 | Resistors | As required |
+| 11 | Breadboard | 1 |
+| 12 | Jumper Wires | As required |
+
+---
+
+## 5. Circuit Diagram
+
+The circuit diagram represents the connections between the Arduino Uno and the different input and output components.
+
+![Circuit Diagram](images/circuit_diagram.png)
+
+---
+
+## 6. Pin Connections
+
+| Component | Arduino Pin |
 |---|---|
-| Keypad R1, R2, R3, R4 | D2, D3, D4, D5 |
-| Keypad C1, C2, C3, C4 | D6, D7, D8, D9 |
-| Laser module signal | D10 |
-| Servo signal | D11 |
-| Buzzer positive | D12 |
-| LDR divider output | A0 |
-| Green LED (through 220 Ω) | A1 |
-| Red LED (through 220 Ω) | A2 |
+| Keypad Rows R1–R4 | D2–D5 |
+| Keypad Columns C1–C4 | D6–D9 |
+| Laser Module | D10 |
+| Servo Motor | D11 |
+| Buzzer | D12 |
+| LDR Sensor | A0 |
+| Green LED | A1 |
+| Red LED | A2 |
 | LCD SDA | A4 |
 | LCD SCL | A5 |
-| LCD VCC / GND | 5V / GND |
 
-### LDR voltage divider
+**Note:** Use a suitable regulated power supply for the servo if required. Connect the external supply ground to Arduino GND.
 
-Connect one side of the LDR to 5V. Connect the other side to A0 and to one side of a 10 kΩ resistor. Connect the other side of the resistor to GND. Aim the laser at the LDR.
+---
 
-The example code assumes the analog reading decreases when the beam is blocked. Check the readings in your actual circuit and adjust `BEAM_THRESHOLD` or reverse the comparison in `isBeamBlocked()` if needed.
+## 7. Working Principle
 
-### Power note
+1. The laser beam is continuously directed towards the LDR sensor.
+2. The Arduino monitors the LDR sensor reading.
+3. The user enters a four-digit password using the keypad.
+4. After entering four digits, the user interrupts the laser beam.
+5. The Arduino checks the entered password.
+6. If the password is correct, the green LED turns ON and the servo motor moves to the unlocked position.
+7. If the password is incorrect, the red LED and buzzer indicate access denial.
+8. The LCD displays the corresponding system status.
 
-Do not power a servo from the Uno's 5V pin if it causes resets or unstable readings. Use a suitable regulated 5V supply for the servo and connect its ground to Arduino GND. Check the voltage and current requirements of your specific modules.
+---
 
-## 5. Software setup
+## 8. Software Requirements
 
-1. Install the Arduino IDE: https://www.arduino.cc/en/software/
-2. Install these libraries using **Tools → Manage Libraries**:
-   - Keypad by Mark Stanley and Alexander Brevig
-   - LiquidCrystal I2C (choose a compatible library that provides `LiquidCrystal_I2C`)
-   - Servo (usually included with Arduino IDE)
-3. Open `src/laser_password_authentication.ino`.
-4. Select **Arduino Uno** and the correct COM port.
-5. Upload the sketch.
+- Arduino IDE
+- Keypad Library
+- LiquidCrystal I2C Library
+- Servo Library
 
-## 6. Configuration
+### Installation Steps
 
-In the source file, change the default PIN:
+1. Install Arduino IDE.
+2. Open Library Manager.
+3. Install the Keypad library.
+4. Install a compatible LiquidCrystal I2C library.
+5. Open the Arduino source code.
+6. Select Arduino Uno and the correct COM port.
+7. Upload the program.
 
-```cpp
-const char correctPIN[] = "2580";
-```
+---
 
-Calibrate the optical sensor threshold:
+## 9. Testing and Results
 
-```cpp
-const int BEAM_THRESHOLD = 500;
-```
+The system can be tested using the following conditions:
 
-Adjust the unlock duration:
+| Test | Expected Result |
+|---|---|
+| LCD power ON | Startup message displayed |
+| Enter password | Digits displayed as asterisks |
+| Press `*` | Password entry cleared |
+| Correct password and beam interruption | Servo unlocks |
+| Incorrect password and beam interruption | Red LED and buzzer activate |
+| Unlock duration completed | Servo returns to locked position |
 
-```cpp
-const unsigned long UNLOCK_TIME_MS = 5000;
-```
+Actual test results should be recorded after testing the complete physical circuit.
 
-The servo's locked and unlocked angles are set to 0° and 90° in this prototype. Adjust them to suit your mechanical arrangement.
+---
 
-## 7. Testing checklist
+## 10. Advantages
 
-- [ ] LCD powers on and displays the startup message.
-- [ ] Keypad digits appear as asterisks.
-- [ ] `*` clears the entered PIN.
-- [ ] LDR readings change when the beam is blocked.
-- [ ] Correct PIN plus beam interruption unlocks the servo.
-- [ ] Incorrect PIN plus beam interruption activates the red LED and buzzer.
-- [ ] Servo returns to the locked position after the unlock period.
+- Simple and low-cost implementation.
+- Combines keypad-based authentication with optical sensing.
+- Easy to understand and implement.
+- Provides visual and audio feedback.
+- Demonstrates embedded systems interfacing.
 
-## 8. Limitations
+---
 
-- This is an educational prototype, not a certified access-control product.
-- The PIN is stored in the sketch and is not encrypted.
-- The optical beam can be affected by ambient light, alignment and sensor tolerances.
-- A basic laser/LDR arrangement can be bypassed; it should not protect valuable property.
-- Servo position is a demonstration of a lock mechanism, not a secure physical lock.
+## 11. Limitations
 
-## 9. Future improvements
+- Password is stored in the Arduino program.
+- LDR readings may be affected by surrounding light.
+- Laser alignment is important for reliable operation.
+- The prototype is not suitable for securing valuable property without further security improvements.
 
-- Add PIN change functionality.
-- Add attempt limiting and a lockout timer.
-- Add EEPROM storage for configurable PINs.
-- Add an event log or IoT notification feature.
-- Improve optical sensing with calibration and noise filtering.
-- Design a PCB and a suitable enclosure.
+---
 
-## 10. Repository structure
+## 12. Future Scope
+
+- Add password change functionality.
+- Implement an incorrect-attempt lockout mechanism.
+- Add GSM or Wi-Fi notifications.
+- Store password data using EEPROM.
+- Design a compact PCB.
+- Improve sensor accuracy and system reliability.
+
+---
+
+## 13. Repository Structure
 
 ```text
 laser-optical-password-authentication/
+│
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+│
 ├── src/
 │   └── laser_password_authentication.ino
-└── docs/
-    └── wiring-and-testing.md
+│
+├── docs/
+│   └── wiring-and-testing.md
+│
+└── images/
+    ├── prototype.jpg
+    ├── circuit_diagram.png
+    └── project_overview.png
 ```
 
+---
 
-## 11. Experimental Hardware Setup
+## 14. Safety Precautions
 
-The following photograph shows the actual hardware implementation of the proposed system.
+- Use only a low-power laser module.
+- Never look directly into the laser beam.
+- Avoid pointing the laser towards people.
+- Disconnect the power supply before changing circuit connections.
+- Use appropriate power supplies for external components.
 
-![Actual Project Prototype](images/prototype.jpg)
-
-## 12. Safety
-
-Use only a low-power laser module and never look into the beam or aim it at another person. Avoid reflective surfaces. Disconnect power before rewiring. Test the servo mechanism without connecting it to a real door or lock.
+---
 
 ## Author
 
-Nagiveti Yuvaraj,Opto Elecrtronics and Optical Communication
-Presented on 08-09-2026
+**Nagiveti Yuvaraj**  
+Electronics and Communication Engineering  
+GitHub: [yuvarajnagiveti9-glitch](https://github.com/yuvarajnagiveti9-glitch)
+
+---
+
+**Project:** Laser-Based Optical Password Authentication System
